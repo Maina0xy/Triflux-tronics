@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triflux Electronics | Custom Audio & Repair</title>
+    <style>
+        /* --- GLOBAL STYLE RESETS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #0a0c10;
+            --bg-card: #161b22;
+            --bg-nav: #0d1117;
+            --text-light: #f0f6fc;
+            --text-muted: #8b949e;
+            --accent-neon: #58a6ff;
+            --accent-green: #3fb950;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: var(--bg-nav);
+            border-bottom: 1px solid #21262d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-neon);
+            letter-spacing: 1.5px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-neon);
+        }
+
+        .btn-quote {
+            background-color: var(--accent-neon);
+            color: var(--bg-dark);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* --- HERO SECTION WITH PLEASING BACKGROUND --- */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            /* Pleasing dark tech background overlayed with a linear gradient */
+            background: linear-gradient(180deg, rgba(13, 17, 23, 0.85) 0%, rgba(10, 12, 16, 0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 span {
+            color: var(--accent-neon);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+        }
+
+        .btn-cta {
+            background-color: var(--accent-green);
+            color: #fff;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            transition: transform 0.2s, background-color 0.2s;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(63, 185, 80, 0.3);
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            background-color: #2ea043;
+        }
+
+        /* --- SERVICES SECTION (WITH TABS) --- */
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #30363d;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--accent-neon);
+            color: var(--bg-dark);
+            border-color: var(--accent-neon);
+        }
+
+        .tab-content {
+            display: none;
+            background-color: var(--bg-card);
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .tab-text h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .tab-text ul {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+
+        .tab-text ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .tab-text ul li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        .tab-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        /* --- ESTIMATE CALCULATOR SECTION --- */
+        .calculator {
+            padding: 80px 0;
+            background-color: var(--bg-card);
+            border-top: 1px solid #21262d;
+            border-bottom: 1px solid #21262d;
+        }
+
+        .calc-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-dark);
+            border: 1px solid #30363d;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .calc-group {
+            margin-bottom: 20px;
+        }
+
+        .calc-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .calc-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-card);
+            border: 1px solid #30363d;
+            color: #fff;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .price-display {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #30363d;
+        }
+
+        .price-display h4 {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-green);
+        }
+
+        /* --- CONTACT & BOOKING --- */
+        .contact {
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .info-item {
+            margin-bottom: 20px;
+        }
+
+        .info-item strong {
+            color: var(--accent-neon);
+            display: block;
+        }
+
+        .contact-form {
+            background-color: var(--bg-card);
+            border: 1px solid #30363d;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-dark);
+            border: 1px solid #30363d;
+            color: #fff;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--accent-neon);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-neon);
+            color: var(--bg-dark);
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #79c0ff;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-nav);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #21262d;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design Rules */
+        @media (max-width: 768px) {
+            .tab-content, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .tab-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="logo">TRIFLUX ELECTRONICS</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#calculator">Estimator</a>
+                <a href="#contact" class="btn-quote">Book Appointment</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome to <span>Triflux Electronics</span></h1>
+            <p>Premium component-level diagnostics alongside high-fidelity weatherproof audio system installations tailored perfectly for your motorcycles and tricycles. Audio engineered for the open road.</p>
+            <a href="#contact" class="btn-cta">Bring In Your Ride / Device(s)</a>
+        </div>
+    </section>
+
+    <!-- Interactive Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Expertises</h2>
+            <p class="section-subtitle">Select a tab below to check out what we offer.</p>
+            
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="openTab(event, 'electronics')">Electronics Repair</button>
+                <button class="tab-btn" onclick="openTab(event, 'motorcycles')">Motorcycle Audio</button>
+                <button class="tab-btn" onclick="openTab(event, 'tricycles')">Tricycle Sound</button>
+            </div>
+
+            <!-- Tab 1: Electronics -->
+            <div id="electronics" class="tab-content active">
+                <div class="tab-text">
+                    <h3>Precision Component Repair</h3>
+                    <p>Don't throw away expensive electronics. We pinpoint damages right down to the circuit board layer to save you money on full replacements.</p>
+                    <ul>
+                        <li>Smartphones, tablets,Televisions,Computers and laptop repair</li>
+                        <li>Micro-soldering and custom circuit board tracking</li>
+                        <li>Liquid damage recovery & power supply testing</li>
+                        <li>Automotive ECU & remote key fob configurations</li>
+                    </ul>
+                </div>
+                <div class="tab-image">
+                    <img src="https://images.unsplash.com/photo-1601524909162-be87252be298?auto=format&fit=crop&w=600&q=80" alt="Electronics Repair Workstation">
+                </div>
+            </div>
+
+            <!-- Tab 2: Motorcycles -->
+            <div id="motorcycles" class="tab-content">
+                <div class="tab-text">
+                    <h3>High-Output Motorcycle Audio</h3>
+                    <p>Upgrade your cruises with loud sound that stays perfectly clear even at high highway speeds. Completely integrated into your bike's profile.</p>
+                    <ul>
+                        <li>Weatherproof, element-resistant handlebar speakers</li>
+                        <li>Compact micro-amplifiers hidden cleanly inside fairings</li>
+                        <li>Bluetooth controller integrations (no phone wires required)</li>
+                        <li>Zero-battery-drain power relay wiring safeguards</li>
+                    </ul>
+                </div>
+                <div class="tab-image">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=600&q=80" alt="Motorcycle Build">
+                </div>
+            </div>
+
+            <!-- Tab 3: Tricycles -->
+            <div id="tricycles" class="tab-content">
+                <div class="tab-text">
+                    <h3>Custom Tricycle Sound Hubs</h3>
+                    <p>For Tuk-Tuks and heavy utility tricycles. We custom design full-cabin acoustic packages to turn heads wherever you drive.</p>
+                    <ul>
+                        <li>Under-seat custom subwoofer enclosure boxes</li>
+                        <li>Multi-speaker arrays with clean distribution nodes</li>
+                        <li>Custom LED strip accent arrays synced directly to the music bass</li>
+                        <li>Heavy-duty auxiliary battery isolator system setups</li>
+                    </ul>
+                </div>
+                <div class="tab-image">
+                    <img src="https://images.unsplash.com/photo-1561055657-b9e0bf0fa360?auto=format&fit=crop&w=600&q=80" alt="Custom Audio System Setup">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dynamic Estimate Calculator Section -->
+    <section id="calculator" class="calculator">
+        <div class="container">
+            <h2 class="section-title">Instant Setup Estimator</h2>
+            <p class="section-subtitle">Get a quick ballpark figure for your upcoming project setup.</p>
+            
+            <div class="calc-box">
+                <div class="calc-group">
+                    <label for="vehicleType">Select Service Category</label>
+                    <select id="vehicleType" onchange="calculateTotal()">
+                        <option value="0">-- Choose Service Type --</option>
+                        <option value="500">Gadget / Electronics Diagnostics (Ksh 500)</option>
+                        <option value="15500">Motorcycle Audio Base Install (Ksh 15500)</option>
+                        <option value="18000">Tricycle Complete Cabin Install (Ksh 18000)</option>
+                    </select>
+                </div>
+
+                <div class="calc-group">
+                    <label>Add-on Upgrades & Hardware</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="upgradeAmp" value="120" onchange="calculateTotal()"> High-Performance Amplifier Add-on (+Ksh 1550)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="upgradeWeather" value="50" onchange="calculateTotal()"> Full Weatherproofing Armor Treatment (+Ksh 800)
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="upgradeLED" value="80" onchange="calculateTotal()"> Bass-Synced LED Accent Kit (+Ksh 850)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="price-display">
+                    <h4>Estimated Service Total</h4>
+                    <div class="price-amount">Ksh<span id="totalPrice">0</span></div>
+                    <small style="color: var(--text-muted); display:block; margin-top:5px;">*Final evaluations are given in person at the shop floor setup.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form & Details Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <div class="contact-info">
+                    <h3>Visit the Shop</h3>
+                    <p style="margin-bottom: 30px;">Stop by anytime for custom vehicle acoustic measurement scans and direct system health checks.</p>
+                    
+                    <div class="info-item">
+                        <strong>📍 Address Location</strong>
+                        Kimalat,Kitengela (Next to Main Highway)
+                    </div>
+                    <div class="info-item">
+                        <strong>📞 Phone / Booking Support</strong>
+                        +254 740303017
+                    </div>
+                    <div class="info-item">
+                        <strong>⏰ Shop Operating Hours</strong>
+                        Monday – Saturday: 8:00 AM – 10:00 PM<br>
+                        Sunday: 10:00 AM - 8:00 PM
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 20px; color:#fff;">Request a Booking Slot</h3>
+                    <form onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Vehicle / Device Brand & Model</label>
+                            <input type="text" placeholder="e.g., 2024 Honda Shadow / Yamaha Trike" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes / Specific Requests</label>
+                            <textarea rows="4" placeholder="Describe what audio upgrades or circuit errors you're encountering..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Submit Reservation Details</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Triflux Electronics Custom Shops. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- --- INTERACTIVE JAVASCRIPT LOGIC --- -->
+    <script>
+        // Tab system functionality
+        function openTab(evt, tabId) {
+            let tabcontents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontents.length; i++) {
+                tabcontents[i].className = tabcontents[i].className.replace(" active", "");
+            }
+
+            let tabbuttons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+            }
+
+            document.getElementById(tabId).className += " active";
+            evt.currentTarget.className += " active";
+        }
+
+        // Live Price Estimator Calculation
+        function calculateTotal() {
+            let baseSelect = document.getElementById("vehicleType");
+            let basePrice = parseInt(baseSelect.value) || 0;
+
+            let ampPrice = document.getElementById("upgradeAmp").checked ? parseInt(document.getElementById("upgradeAmp").value) : 0;
+            let weatherPrice = document.getElementById("upgradeWeather").checked ? parseInt(document.getElementById("upgradeWeather").value) : 0;
+            let ledPrice = document.getElementById("upgradeLED").checked ? parseInt(document.getElementById("upgradeLED").value) : 0;
+
+            let overallTotal = basePrice + ampPrice + weatherPrice + ledPrice;
+            document.getElementById("totalPrice").innerText = overallTotal;
+        }
+
+        // Client Form Submission Alert Mockup
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Thank you! Your installation details have been recorded. Our head technician at Triflux Electronics will reach out via email shortly to lock in your drop-off slot.");
+            event.target.reset();
+            document.getElementById("totalPrice").innerText = "0";
+        }
+    </script>
+</body>
+</html>
